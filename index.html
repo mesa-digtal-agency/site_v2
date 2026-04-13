@@ -3,20 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Luxe Hair Studio - Premium hair care and styling in a luxurious, relaxing environment.">
-  <title>Luxe Hair Studio</title>
+  <meta name="description" content="Luxe Hair Studio - Premium hair care and styling in a luxurious, relaxing environment. Book your appointment today.">
+  <meta name="theme-color" content="#c9a96e">
+  <title>Luxe Hair Studio | Premium Hair Salon</title>
+
+  <!-- Preconnect to Google Fonts for faster loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Favicon -->
+  <link rel="icon" href="/assets/images/favicon.ico">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Luxe Hair Studio | Premium Hair Salon">
+  <meta property="og:description" content="Premium hair care and styling in a luxurious, relaxing environment. Book your appointment today.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/images/hero-bg.jpg">
+
   <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
 
+  <noscript>
+    <div style="text-align:center;padding:3rem 1rem;font-family:sans-serif;">
+      <h1>Luxe Hair Studio</h1>
+      <p>This website requires JavaScript to function. Please enable JavaScript in your browser settings and reload the page.</p>
+    </div>
+  </noscript>
+
   <!-- ====== NAVIGATION ====== -->
-  <nav class="navbar nav-transparent-overlay" role="navigation" aria-label="Main navigation">
+  <nav class="navbar nav-transparent-overlay" aria-label="Main navigation">
     <div class="container">
       <div class="navbar-inner">
         <a href="#" class="navbar-logo">
           <span class="navbar-logo-text">Luxe Hair Studio</span>
         </a>
-        <button class="navbar-toggle" aria-label="Toggle navigation menu">
+        <button class="navbar-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -32,91 +54,93 @@
     </div>
   </nav>
 
-  <!-- ====== HERO ====== -->
-  <section id="hero" class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-overlay"></div>
-    <div class="hero-content fade-in-up">
-      <h1 class="hero-headline">Elevate Your Style</h1>
-      <p class="hero-subheadline">Premium hair care and styling in a luxurious, relaxing environment.</p>
-      <a href="#booking" class="btn btn-primary hero-cta">Book an Appointment</a>
-    </div>
-  </section>
+  <main>
+    <!-- ====== HERO ====== -->
+    <section id="hero" class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content fade-in-up">
+        <h1 class="hero-headline">Elevate Your Style</h1>
+        <p class="hero-subheadline">Premium hair care and styling in a luxurious, relaxing environment.</p>
+        <a href="#booking" class="btn btn-primary hero-cta">Book an Appointment</a>
+      </div>
+    </section>
 
-  <!-- ====== ABOUT ====== -->
-  <section id="about" class="section">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-image fade-in-left">
-          <img src="/assets/images/about.jpg" alt="About our salon">
-          <div class="about-image-accent"></div>
-        </div>
-        <div class="about-text fade-in-right">
-          <h2>Our Story</h2>
-          <p>Loading...</p>
-          <div class="about-features"></div>
+    <!-- ====== ABOUT ====== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image fade-in-left">
+            <img src="/assets/images/about.jpg" alt="About our salon">
+            <div class="about-image-accent"></div>
+          </div>
+          <div class="about-text fade-in-right">
+            <h2>Our Story</h2>
+            <p>Loading...</p>
+            <div class="about-features"></div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ====== GALLERY ====== -->
-  <section id="gallery" class="section gallery-section">
-    <div class="container">
-      <h2 class="section-title fade-in-up">Our Work</h2>
-      <p class="section-subtitle fade-in-up">Browse our latest transformations and styles</p>
-      <div id="gallery-container"></div>
-    </div>
-  </section>
-
-  <!-- ====== SERVICES ====== -->
-  <section id="services" class="section">
-    <div class="container">
-      <h2 class="section-title fade-in-up">Our Services</h2>
-      <p class="section-subtitle fade-in-up">Explore our range of premium hair care services</p>
-      <div id="services-container"></div>
-    </div>
-  </section>
-
-  <!-- ====== REVIEWS ====== -->
-  <section id="reviews" class="section reviews-section">
-    <div class="container">
-      <h2 class="section-title fade-in-up">What Our Clients Say</h2>
-      <p class="section-subtitle fade-in-up">Real experiences from our valued clients</p>
-      <div id="reviews-container"></div>
-    </div>
-  </section>
-
-  <!-- ====== INLINE BOOKING ====== -->
-  <section id="booking" class="section booking-section">
-    <div class="container">
-      <h2 class="section-title fade-in-up">Book Your Appointment</h2>
-      <p class="section-subtitle fade-in-up">Start by filling in the basics, then choose your stylist and time</p>
-      <div class="booking-inline-form fade-in-up">
-        <div class="booking-form-grid">
-          <div class="form-group">
-            <label for="inline-name">Your Name</label>
-            <input type="text" id="inline-name" placeholder="Full name" required>
-          </div>
-          <div class="form-group">
-            <label for="inline-email">Email Address</label>
-            <input type="email" id="inline-email" placeholder="you@example.com" required>
-          </div>
-          <div class="form-group">
-            <label for="inline-service">Select Service</label>
-            <select id="inline-service" required>
-              <option value="">Loading services...</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="inline-date">Preferred Date</label>
-            <input type="date" id="inline-date" required>
-          </div>
-        </div>
-        <button type="button" class="btn btn-primary" onclick="continueBooking()">Continue Booking</button>
+    <!-- ====== GALLERY ====== -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <h2 class="section-title fade-in-up">Our Work</h2>
+        <p class="section-subtitle fade-in-up">Browse our latest transformations and styles</p>
+        <div id="gallery-container"></div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ====== SERVICES ====== -->
+    <section id="services" class="section">
+      <div class="container">
+        <h2 class="section-title fade-in-up">Our Services</h2>
+        <p class="section-subtitle fade-in-up">Explore our range of premium hair care services</p>
+        <div id="services-container"></div>
+      </div>
+    </section>
+
+    <!-- ====== REVIEWS ====== -->
+    <section id="reviews" class="section reviews-section">
+      <div class="container">
+        <h2 class="section-title fade-in-up">What Our Clients Say</h2>
+        <p class="section-subtitle fade-in-up">Real experiences from our valued clients</p>
+        <div id="reviews-container"></div>
+      </div>
+    </section>
+
+    <!-- ====== INLINE BOOKING ====== -->
+    <section id="booking" class="section booking-section">
+      <div class="container">
+        <h2 class="section-title fade-in-up">Book Your Appointment</h2>
+        <p class="section-subtitle fade-in-up">Start by filling in the basics, then choose your stylist and time</p>
+        <div class="booking-inline-form fade-in-up">
+          <div class="booking-form-grid">
+            <div class="form-group">
+              <label for="inline-name">Your Name</label>
+              <input type="text" id="inline-name" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+              <label for="inline-email">Email Address</label>
+              <input type="email" id="inline-email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="inline-service">Select Service</label>
+              <select id="inline-service" required>
+                <option value="">Loading services...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inline-date">Preferred Date</label>
+              <input type="date" id="inline-date" required>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="continueBooking()">Continue Booking</button>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- ====== FOOTER ====== -->
   <footer id="footer" class="footer">
@@ -132,7 +156,7 @@
   </footer>
 
   <!-- ====== LIGHTBOX OVERLAY ====== -->
-  <div id="lightbox-overlay" class="lightbox-overlay" role="dialog" aria-label="Image preview">
+  <div id="lightbox-overlay" class="lightbox-overlay" role="dialog" aria-label="Image preview" aria-hidden="true">
     <button class="lightbox-close" aria-label="Close lightbox">&times;</button>
     <img src="" alt="Gallery image preview">
   </div>

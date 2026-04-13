@@ -431,6 +431,11 @@
   padding: 1.5rem;
 }
 
+/* --- Booking page footer push to bottom --- */
+.booking-page-footer {
+  margin-top: auto;
+}
+
 /* --- Focus States (keyboard accessibility) --- */
 .booking-service-card:focus-visible {
   outline: 2px solid var(--color-primary);

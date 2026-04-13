@@ -3,21 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Book your appointment at Luxe Hair Studio">
-  <title>Book an Appointment - Luxe Hair Studio</title>
+  <meta name="description" content="Book your hair appointment at Luxe Hair Studio. Choose your service, stylist, date, and time online.">
+  <meta name="theme-color" content="#c9a96e">
+  <title>Book an Appointment | Luxe Hair Studio</title>
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Favicon -->
+  <link rel="icon" href="/assets/images/favicon.ico">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Book an Appointment | Luxe Hair Studio">
+  <meta property="og:description" content="Book your hair appointment online. Choose your service, stylist, date, and time.">
+  <meta property="og:type" content="website">
+
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="stylesheet" href="/assets/css/booking.css">
 </head>
 <body>
 
+  <noscript>
+    <div style="text-align:center;padding:3rem 1rem;font-family:sans-serif;">
+      <h1>Luxe Hair Studio</h1>
+      <p>This website requires JavaScript to function. Please enable JavaScript in your browser settings and reload the page.</p>
+      <p>To book by phone, call us at +1 (310) 555-0123.</p>
+    </div>
+  </noscript>
+
   <!-- ====== NAVIGATION ====== -->
-  <nav class="navbar nav-solid-sticky" role="navigation" aria-label="Main navigation">
+  <nav class="navbar nav-solid-sticky" aria-label="Main navigation">
     <div class="container">
       <div class="navbar-inner">
         <a href="/" class="navbar-logo">
           <span class="navbar-logo-text">Luxe Hair Studio</span>
         </a>
-        <button class="navbar-toggle" aria-label="Toggle navigation menu">
+        <button class="navbar-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -42,8 +64,8 @@
       </div>
 
       <!-- Progress Steps -->
-      <div class="booking-steps">
-        <div class="booking-step active" data-step="1">
+      <div class="booking-steps" aria-label="Booking progress">
+        <div class="booking-step active" data-step="1" aria-current="step">
           <div class="booking-step-number">1</div>
           <span>Details</span>
         </div>
@@ -84,7 +106,7 @@
           </div>
           <div class="form-group">
             <label for="booking-notes">Notes (optional)</label>
-            <textarea id="booking-notes" rows="3" placeholder="Any special requests or notes..."></textarea>
+            <textarea id="booking-notes" rows="3" maxlength="500" placeholder="Any special requests or notes..."></textarea>
           </div>
         </div>
         <div class="booking-nav">
@@ -96,7 +118,7 @@
       <!-- Step 2: Choose Service -->
       <div class="booking-panel hidden" id="step-2">
         <h2>Choose a Service</h2>
-        <div id="booking-services-list" class="booking-services-list"></div>
+        <div id="booking-services-list" class="booking-services-list" role="radiogroup" aria-label="Available services"></div>
         <div class="booking-nav">
           <button class="btn btn-secondary" onclick="goToStep(1)">Back</button>
           <button class="btn btn-primary" onclick="goToStep(3)">Next: Pick Date & Time</button>
@@ -109,7 +131,7 @@
 
         <!-- Stylist Selection -->
         <h3 class="booking-subsection-title">Choose a Stylist</h3>
-        <div id="booking-stylists-list" class="booking-stylists-list"></div>
+        <div id="booking-stylists-list" class="booking-stylists-list" role="radiogroup" aria-label="Available stylists"></div>
 
         <!-- Date Selection -->
         <h3 class="booking-subsection-title">Pick a Date</h3>
@@ -119,7 +141,7 @@
 
         <!-- Time Slots -->
         <h3 class="booking-subsection-title">Available Times</h3>
-        <div id="booking-time-slots" class="booking-time-slots">
+        <div id="booking-time-slots" class="booking-time-slots" role="radiogroup" aria-label="Available time slots">
           <p class="text-muted">Select a date to view available times.</p>
         </div>
 
@@ -142,14 +164,14 @@
       <!-- Success Message (hidden by default) -->
       <div class="booking-panel hidden" id="step-success">
         <div class="booking-success">
-          <div class="booking-success-icon">
+          <div class="booking-success-icon" aria-hidden="true">
             <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
               <polyline points="22 4 12 14.01 9 11.01"/>
             </svg>
           </div>
           <h2>Booking Confirmed!</h2>
-          <p>Thank you for your reservation. We've sent a confirmation email to your inbox.</p>
+          <p>Thank you for your reservation. Your booking details are shown below.</p>
           <div id="success-details" class="booking-success-details"></div>
           <a href="/" class="btn btn-primary" style="margin-top: 2rem;">Back to Home</a>
         </div>
@@ -159,7 +181,7 @@
   </main>
 
   <!-- ====== FOOTER (minimal on booking page) ====== -->
-  <footer class="footer" style="margin-top: auto;">
+  <footer class="footer booking-page-footer">
     <div class="container">
       <div class="footer-bottom" id="booking-footer-bottom"></div>
     </div>

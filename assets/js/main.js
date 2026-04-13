@@ -519,8 +519,9 @@ function initNavbar() {
   // Mobile toggle
   if (toggle && links) {
     toggle.addEventListener('click', () => {
-      links.classList.toggle('open');
+      const isOpen = links.classList.toggle('open');
       toggle.classList.toggle('active');
+      toggle.setAttribute('aria-expanded', isOpen);
     });
 
     // Close mobile menu on link click
@@ -528,6 +529,7 @@ function initNavbar() {
       link.addEventListener('click', () => {
         links.classList.remove('open');
         toggle.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
       });
     });
   }
@@ -548,22 +550,27 @@ function initLightbox() {
       if (img) {
         overlay.querySelector('img').src = img.src;
         overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
       }
     }
   });
 
+  function closeLightbox() {
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay || e.target.classList.contains('lightbox-close')) {
-      overlay.classList.remove('active');
-      document.body.style.overflow = '';
+      closeLightbox();
     }
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && overlay.classList.contains('active')) {
-      overlay.classList.remove('active');
-      document.body.style.overflow = '';
+      closeLightbox();
     }
   });
 }

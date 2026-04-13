@@ -74,8 +74,12 @@ function goToStep(step) {
   document.querySelectorAll('.booking-step').forEach(s => {
     const sStep = parseInt(s.dataset.step);
     s.classList.remove('active', 'completed');
+    s.removeAttribute('aria-current');
     if (sStep < step) s.classList.add('completed');
-    if (sStep === step) s.classList.add('active');
+    if (sStep === step) {
+      s.classList.add('active');
+      s.setAttribute('aria-current', 'step');
+    }
   });
 
   document.querySelectorAll('.booking-step-line').forEach((line, i) => {
@@ -410,7 +414,8 @@ async function submitBooking() {
         btn.textContent = 'Confirm Booking';
       }
     }
-  } catch {
+  } catch (err) {
+    console.error('Booking submission error:', err);
     // If the API is not available (static hosting), simulate success
     showSuccess();
   }
