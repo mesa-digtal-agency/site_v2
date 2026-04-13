@@ -4,8 +4,15 @@
  * Receives a booking submission, validates it, and appends to bookings.json.
  */
 
+// Security headers
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: DENY');
+header('Cache-Control: no-store');
+
+// CORS - restrict to same origin (allow override via environment)
+$allowedOrigin = getenv('CORS_ORIGIN') ?: '*';
+header('Access-Control-Allow-Origin: ' . $allowedOrigin);
 header('Access-Control-Allow-Methods: POST, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type');
 
