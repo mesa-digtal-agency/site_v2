@@ -55,8 +55,9 @@ if (!filter_var($input['email'], FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-// Validate date format (YYYY-MM-DD)
-if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $input['date'])) {
+// Validate date is a real date in YYYY-MM-DD format
+$dateCheck = DateTime::createFromFormat('Y-m-d', $input['date']);
+if (!$dateCheck || $dateCheck->format('Y-m-d') !== $input['date']) {
     http_response_code(400);
     echo json_encode(['success' => false, 'message' => 'Invalid date format.']);
     exit;
@@ -71,13 +72,32 @@ if ($bookingDate < $today) {
     exit;
 }
 
-// Load config to validate service and time slot
+// Load config to validate service, stylist, and time slot
 $configPath = __DIR__ . '/../config.json';
 $config = json_decode(file_get_contents($configPath), true);
 
 if (!$config) {
     http_response_code(500);
     echo json_encode(['success' => false, 'message' => 'Server configuration error.']);
+    exit;
+}
+
+// Enforce advance_booking_days limit
+if (!empty($config['booking']['advance_booking_days'])) {
+    $maxDate = clone $today;
+    $maxDate->modify('+' . (int)$config['booking']['advance_booking_days'] . ' days');
+    if ($bookingDate > $maxDate) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'Bookings can only be made up to ' . $config['booking']['advance_booking_days'] . ' days in advance.']);
+        exit;
+    }
+}
+
+// Validate day-of-week: salon days_off
+$dayName = $bookingDate->format('l');
+if (!empty($config['booking']['days_off']) && in_array($dayName, $config['booking']['days_off'])) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'The salon is closed on ' . $dayName . 's.']);
     exit;
 }
 
@@ -95,6 +115,31 @@ if (!$validService) {
     exit;
 }
 
+// Validate stylist exists (if not "any")
+$stylistId = $input['stylist_id'] ?? 'any';
+if ($stylistId !== 'any') {
+    $validStylist = false;
+    foreach ($config['content']['stylists'] as $stylist) {
+        if ($stylist['id'] === $stylistId) {
+            $validStylist = true;
+            break;
+        }
+    }
+    if (!$validStylist) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'Invalid stylist selected.']);
+        exit;
+    }
+
+    // Check stylist works on this day
+    $schedule = $config['booking']['stylist_schedules'][$stylistId] ?? null;
+    if ($schedule && !in_array($dayName, $schedule['days'])) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'message' => 'Selected stylist is not available on ' . $dayName . 's.']);
+        exit;
+    }
+}
+
 // Validate time slot exists
 if (!in_array($input['time'], $config['booking']['time_slots'])) {
     http_response_code(400);
@@ -102,45 +147,101 @@ if (!in_array($input['time'], $config['booking']['time_slots'])) {
     exit;
 }
 
-// Build booking record
+// Validate input lengths
+$name = trim($input['name']);
+$phone = trim($input['phone'] ?? '');
+$notes = trim($input['notes'] ?? '');
+
+if (mb_strlen($name) > 200) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Name is too long.']);
+    exit;
+}
+if (mb_strlen($phone) > 30) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Phone number is too long.']);
+    exit;
+}
+if (mb_strlen($notes) > 500) {
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => 'Notes cannot exceed 500 characters.']);
+    exit;
+}
+
+// Build booking record (store raw data, escape on output)
 $booking = [
     'id' => uniqid('bk_'),
-    'name' => htmlspecialchars($input['name'], ENT_QUOTES, 'UTF-8'),
-    'email' => htmlspecialchars($input['email'], ENT_QUOTES, 'UTF-8'),
-    'phone' => htmlspecialchars($input['phone'] ?? '', ENT_QUOTES, 'UTF-8'),
-    'notes' => htmlspecialchars($input['notes'] ?? '', ENT_QUOTES, 'UTF-8'),
+    'name' => $name,
+    'email' => $input['email'],
+    'phone' => $phone,
+    'notes' => $notes,
     'service_id' => $input['service_id'],
-    'stylist_id' => $input['stylist_id'] ?? 'any',
+    'stylist_id' => $stylistId,
     'date' => $input['date'],
     'time' => $input['time'],
     'status' => 'confirmed',
     'created_at' => date('c')
 ];
 
-// Append to bookings.json
+// Append to bookings.json with proper read-write locking
 $bookingsPath = __DIR__ . '/../bookings.json';
-$bookings = [];
 
-if (file_exists($bookingsPath)) {
-    $existing = json_decode(file_get_contents($bookingsPath), true);
+// Ensure file exists
+if (!file_exists($bookingsPath)) {
+    file_put_contents($bookingsPath, '[]', LOCK_EX);
+}
+
+$fp = fopen($bookingsPath, 'c+');
+if (!$fp) {
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => 'Failed to save booking.']);
+    exit;
+}
+
+if (!flock($fp, LOCK_EX)) {
+    fclose($fp);
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => 'Failed to save booking.']);
+    exit;
+}
+
+// Read current bookings while holding the lock
+$size = filesize($bookingsPath);
+$bookings = [];
+if ($size > 0) {
+    $raw = fread($fp, $size);
+    $existing = json_decode($raw, true);
     if (is_array($existing)) {
         $bookings = $existing;
     }
 }
 
+// Check for double-booking (same stylist + date + time)
+foreach ($bookings as $existing) {
+    if ($existing['date'] === $booking['date'] &&
+        $existing['time'] === $booking['time'] &&
+        $existing['status'] !== 'cancelled') {
+        // Conflict if same specific stylist, or either is "any"
+        if ($stylistId === $existing['stylist_id'] ||
+            $stylistId === 'any' ||
+            $existing['stylist_id'] === 'any') {
+            flock($fp, LOCK_UN);
+            fclose($fp);
+            http_response_code(409);
+            echo json_encode(['success' => false, 'message' => 'This time slot is no longer available. Please choose a different time.']);
+            exit;
+        }
+    }
+}
+
 $bookings[] = $booking;
 
-$written = file_put_contents(
-    $bookingsPath,
-    json_encode($bookings, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT),
-    LOCK_EX
-);
-
-if ($written === false) {
-    http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Failed to save booking.']);
-    exit;
-}
+// Write back
+ftruncate($fp, 0);
+rewind($fp);
+fwrite($fp, json_encode($bookings, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT));
+flock($fp, LOCK_UN);
+fclose($fp);
 
 echo json_encode([
     'success' => true,
