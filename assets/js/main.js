@@ -45,7 +45,8 @@ function renderHero(config) {
   // Set background image
   const heroBg = hero.querySelector('.hero-bg');
   if (heroBg && content.hero.background_image) {
-    heroBg.style.backgroundImage = `url('${content.hero.background_image}')`;
+    const imgUrl = content.hero.background_image.replace(/['"()\\]/g, '');
+    heroBg.style.backgroundImage = `url('${imgUrl}')`;
   }
 
   // Set text content
@@ -195,11 +196,11 @@ function renderServices(config) {
     const catKeys = Object.keys(categories);
 
     const tabsNav = catKeys.map((cat, i) =>
-      `<button class="services-tab-btn${i === 0 ? ' active' : ''}" data-tab="${cat}" onclick="switchServiceTab('${cat}')">${escapeHtml(cat)}</button>`
+      `<button class="services-tab-btn${i === 0 ? ' active' : ''}" data-tab="${escapeAttr(cat)}" onclick="switchServiceTab('${escapeAttr(cat)}')">${escapeHtml(cat)}</button>`
     ).join('');
 
     const tabsContent = catKeys.map((cat, i) =>
-      `<div class="services-tab-content${i === 0 ? ' active' : ''}" data-tab-content="${cat}">
+      `<div class="services-tab-content${i === 0 ? ' active' : ''}" data-tab-content="${escapeAttr(cat)}">
         ${categories[cat].map(s => renderServiceCard(s)).join('')}
       </div>`
     ).join('');
@@ -339,10 +340,15 @@ function getInitials(name) {
 }
 
 /* Reviews carousel controller */
+let carouselInterval = null;
+
 function initReviewsCarousel() {
   const track = document.querySelector('.reviews-carousel-track');
   const dots = document.querySelectorAll('.reviews-carousel-dot');
   if (!track || dots.length === 0) return;
+
+  // Clear any existing interval from previous render
+  if (carouselInterval) clearInterval(carouselInterval);
 
   let current = 0;
 
@@ -357,7 +363,7 @@ function initReviewsCarousel() {
   });
 
   // Auto-advance every 5 seconds
-  setInterval(() => {
+  carouselInterval = setInterval(() => {
     goTo((current + 1) % dots.length);
   }, 5000);
 }
@@ -585,6 +591,11 @@ function escapeHtml(str) {
   const div = document.createElement('div');
   div.appendChild(document.createTextNode(str));
   return div.innerHTML;
+}
+
+function escapeAttr(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function getFeatureIcon(iconName) {
