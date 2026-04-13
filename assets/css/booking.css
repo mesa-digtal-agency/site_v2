@@ -431,6 +431,28 @@
   padding: 1.5rem;
 }
 
+/* --- Focus States (keyboard accessibility) --- */
+.booking-service-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.booking-stylist-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.booking-time-slot:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* --- Disabled button state --- */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* --- Error state --- */
 .booking-error {
   background: #fef2f2;
@@ -489,5 +511,29 @@
 
   .booking-nav .btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .booking-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .booking-step span {
+    display: none;
+  }
+
+  .booking-step-line {
+    margin-bottom: 0;
+  }
+
+  .booking-time-slots {
+    gap: 0.5rem;
+  }
+
+  .booking-time-slot {
+    min-width: 70px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
   }
 }

@@ -168,6 +168,29 @@ img {
   padding: 0.5rem 0;
 }
 
+/* Button sizes */
+.btn-sm {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.8rem;
+}
+
+/* Button focus states (keyboard accessibility) */
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Nav CTA in navbar */
+.hero-cta-nav {
+  margin-left: 0.5rem;
+}
+
+/* General focus-visible for links and interactive elements */
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 /* --- Navigation --- */
 .navbar {
   position: fixed;
@@ -294,6 +317,24 @@ img {
   height: 2px;
   background: var(--color-text-light);
   transition: all 0.3s ease;
+}
+
+.navbar-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Hamburger to X animation */
+.navbar-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* --- Hero Section --- */
@@ -1140,6 +1181,7 @@ img {
 .form-group textarea:focus {
   outline: none;
   border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.15);
 }
 
 .form-group select option {
@@ -1257,6 +1299,46 @@ img {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.4);
+}
+
+/* --- Focus States for Interactive Cards & Elements --- */
+.service-card:focus-within,
+.review-card:focus-within,
+.review-quote-card:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.services-tab-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.services-accordion-header:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.reviews-carousel-dot:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  color: var(--color-primary);
+  outline: none;
+}
+
+.footer-social a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.gallery-masonry-item:focus-visible,
+.gallery-lightbox-item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 /* --- Scroll Animations --- */
@@ -1405,4 +1487,20 @@ img {
 @keyframes shimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
+}
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .fade-in-up, .fade-in-left, .fade-in-right,
+  .stagger-children > * {
+    opacity: 1;
+    transform: none;
+  }
 }
