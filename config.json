@@ -1,0 +1,200 @@
+{
+  "site": {
+    "name": "Luxe Hair Studio",
+    "tagline": "Where Beauty Meets Artistry",
+    "logo": "/assets/images/logo.png",
+    "favicon": "/assets/images/favicon.ico",
+    "admin_customization_enabled": true,
+    "admin_password_hash": ""
+  },
+  "theme": {
+    "colors": {
+      "primary": "#c9a96e",
+      "secondary": "#1a1a1a",
+      "accent": "#e8d5b7",
+      "background": "#ffffff",
+      "text": "#333333",
+      "text_light": "#ffffff",
+      "muted": "#6b7280"
+    },
+    "fonts": {
+      "heading": "Playfair Display",
+      "body": "Lato"
+    },
+    "components": {
+      "gallery": "grid-masonry",
+      "services": "card-grid",
+      "hero": "centered-text-overlay",
+      "buttons": "rounded-pill",
+      "navigation": "transparent-overlay",
+      "reviews": "google-maps-style",
+      "footer": "multi-column",
+      "about": "image-left-text-right"
+    }
+  },
+  "content": {
+    "hero": {
+      "headline": "Elevate Your Style",
+      "subheadline": "Premium hair care and styling in a luxurious, relaxing environment. Let our expert stylists bring your vision to life.",
+      "cta_text": "Book an Appointment",
+      "background_image": "/assets/images/hero-bg.jpg"
+    },
+    "about": {
+      "title": "Our Story",
+      "text": "Founded in 2018, Luxe Hair Studio was born from a passion for transforming hair into art. Our team of award-winning stylists combines cutting-edge techniques with personalized care to deliver results that exceed expectations. We believe every client deserves a salon experience that is as unique as they are.",
+      "image": "/assets/images/about.jpg",
+      "features": [
+        { "icon": "scissors", "title": "Expert Stylists", "text": "Award-winning professionals with 10+ years experience" },
+        { "icon": "leaf", "title": "Premium Products", "text": "We use only salon-grade, cruelty-free products" },
+        { "icon": "heart", "title": "Personalized Care", "text": "Every visit is tailored to your unique style" }
+      ]
+    },
+    "services": [
+      {
+        "id": "1",
+        "name": "Haircut & Style",
+        "description": "Precision cutting and styling tailored to your face shape and lifestyle.",
+        "price": 65,
+        "duration": "45 min",
+        "category": "Hair"
+      },
+      {
+        "id": "2",
+        "name": "Color & Highlights",
+        "description": "Full color, balayage, ombre, or highlights using premium color systems.",
+        "price": 120,
+        "duration": "90 min",
+        "category": "Hair"
+      },
+      {
+        "id": "3",
+        "name": "Blowout & Finish",
+        "description": "Professional blowout with heat styling for a polished, lasting look.",
+        "price": 45,
+        "duration": "30 min",
+        "category": "Hair"
+      },
+      {
+        "id": "4",
+        "name": "Deep Conditioning Treatment",
+        "description": "Intensive moisture therapy to restore shine, softness, and strength.",
+        "price": 55,
+        "duration": "45 min",
+        "category": "Treatment"
+      },
+      {
+        "id": "5",
+        "name": "Keratin Smoothing",
+        "description": "Frizz-eliminating keratin treatment for silky, manageable hair up to 3 months.",
+        "price": 250,
+        "duration": "120 min",
+        "category": "Treatment"
+      },
+      {
+        "id": "6",
+        "name": "Bridal & Special Occasion",
+        "description": "Custom updo or styling for weddings, proms, and special events.",
+        "price": 150,
+        "duration": "90 min",
+        "category": "Special"
+      }
+    ],
+    "gallery": [
+      { "id": "1", "image": "/assets/images/gallery-1.jpg", "caption": "Balayage Transformation" },
+      { "id": "2", "image": "/assets/images/gallery-2.jpg", "caption": "Platinum Blonde" },
+      { "id": "3", "image": "/assets/images/gallery-3.jpg", "caption": "Bridal Updo" },
+      { "id": "4", "image": "/assets/images/gallery-4.jpg", "caption": "Copper Highlights" },
+      { "id": "5", "image": "/assets/images/gallery-5.jpg", "caption": "Textured Bob" },
+      { "id": "6", "image": "/assets/images/gallery-6.jpg", "caption": "Vivid Color" },
+      { "id": "7", "image": "/assets/images/gallery-7.jpg", "caption": "Classic Waves" },
+      { "id": "8", "image": "/assets/images/gallery-8.jpg", "caption": "Men's Fade" }
+    ],
+    "reviews": [
+      {
+        "id": "1",
+        "name": "Sarah M.",
+        "rating": 5,
+        "text": "Absolutely love my new balayage! The team at Luxe made me feel so welcome and the results exceeded my expectations. Will definitely be coming back!",
+        "photo": "",
+        "date": "2 weeks ago"
+      },
+      {
+        "id": "2",
+        "name": "Jessica T.",
+        "rating": 5,
+        "text": "Best salon experience I've ever had. The attention to detail is incredible and the atmosphere is so relaxing. My hair has never looked better.",
+        "photo": "",
+        "date": "1 month ago"
+      },
+      {
+        "id": "3",
+        "name": "Amanda R.",
+        "rating": 4,
+        "text": "Great service and beautiful results. The stylist really listened to what I wanted and delivered perfectly. The only reason for 4 stars is the wait time.",
+        "photo": "",
+        "date": "3 weeks ago"
+      },
+      {
+        "id": "4",
+        "name": "Michelle K.",
+        "rating": 5,
+        "text": "I've been coming to Luxe for over a year now and wouldn't trust anyone else with my hair. Professional, friendly, and consistently amazing work.",
+        "photo": "",
+        "date": "1 week ago"
+      }
+    ],
+    "stylists": [
+      {
+        "id": "1",
+        "name": "Elena Rodriguez",
+        "photo": "/assets/images/stylist-1.jpg",
+        "specialty": "Color Specialist",
+        "bio": "15 years of experience in color transformation and balayage techniques."
+      },
+      {
+        "id": "2",
+        "name": "James Chen",
+        "photo": "/assets/images/stylist-2.jpg",
+        "specialty": "Precision Cuts",
+        "bio": "Award-winning stylist known for modern cuts and editorial styling."
+      },
+      {
+        "id": "3",
+        "name": "Aisha Williams",
+        "photo": "/assets/images/stylist-3.jpg",
+        "specialty": "Bridal & Special Events",
+        "bio": "Specializing in luxury updos, braids, and event-ready styling."
+      }
+    ],
+    "footer": {
+      "address": "123 Beauty Lane, Suite 100, Los Angeles, CA 90001",
+      "phone": "+1 (310) 555-0123",
+      "email": "hello@luxehairstudio.com",
+      "hours": "Mon-Fri: 9AM-7PM | Sat: 9AM-5PM | Sun: Closed",
+      "cta_text": "Ready for a transformation?",
+      "cta_subtext": "Book your appointment today and let us bring your vision to life.",
+      "social": {
+        "instagram": "https://instagram.com/luxehairstudio",
+        "facebook": "https://facebook.com/luxehairstudio",
+        "tiktok": "https://tiktok.com/@luxehairstudio",
+        "pinterest": "https://pinterest.com/luxehairstudio"
+      }
+    }
+  },
+  "booking": {
+    "time_slots": [
+      "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM",
+      "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM",
+      "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM",
+      "3:00 PM", "3:30 PM", "4:00 PM", "4:30 PM",
+      "5:00 PM", "5:30 PM", "6:00 PM", "6:30 PM"
+    ],
+    "days_off": ["Sunday"],
+    "advance_booking_days": 30,
+    "stylist_schedules": {
+      "1": { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] },
+      "2": { "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Saturday"] },
+      "3": { "days": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] }
+    }
+  }
+}
